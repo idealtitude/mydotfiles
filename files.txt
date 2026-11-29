@@ -29,3 +29,5 @@
 /home/stephane/.config/zellij/config.kdl zellij/config.kdl
 /home/stephane/.config/zellij/layouts/dev.kdl zellij/layouts/dev.kdl
 /home/stephane/.config/zellij/layouts/minimal.kdl zellij/layouts/minimal.kdl
+/home/stephane/.config/zed/settings.json zed/settings.json
+/home/stephane/.config/fresh/consig.json fresh/config.json

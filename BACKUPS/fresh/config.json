@@ -1,0 +1,89 @@
+{
+  "theme": "builtin://flat",
+  "locale": "en",
+  "editor": {
+    "status_bar": {
+      "left": ["{trust}", "{remote}", "{terminal_restart}", "{cursor}", "{diagnostics}", "{cursor_count}", "{search_nav}", "{messages}"],
+      "right": ["{workboard:attention}", "{read_only}", "{line_ending}", "{encoding}", "{language}", "{lsp}", "{warnings}", "{update}", "{palette}"]
+    },
+    "nerd_font_icons": true,
+    "animations": false,
+    "indentation_guide": "all",
+    "whitespace_tabs_leading": false,
+    "whitespace_show": false,
+    "whitespace_in_selection": false,
+    "whitespace_tabs_inner": false
+  },
+  "lsp": {
+    "cpp": {
+      "enabled": true,
+      "auto_start": true,
+      "process_limits": {
+        "max_memory_percent": 50,
+        "max_cpu_percent": 90,
+        "enabled": true
+      }
+    }
+  },
+  "keybindings": [
+    {
+      "key": "d",
+      "modifiers": ["ctrl"],
+      "action": "duplicate_line"
+    },
+    {
+      "key": "Down",
+      "modifiers": ["alt", "shift"],
+      "action": "noop",
+      "when": "normal"
+    },
+    {
+      "key": "Up",
+      "modifiers": ["alt", "shift"],
+      "action": "noop",
+      "when": "normal"
+    },
+    {
+      "key": "Up",
+      "modifiers": ["alt", "shift"],
+      "action": "move_line_down",
+      "when": "normal"
+    },
+    {
+      "key": "Down",
+      "modifiers": ["alt", "shift"],
+      "action": "move_line_down",
+      "when": "normal"
+    },
+    {
+      "key": "Up",
+      "modifiers": ["alt", "shift"],
+      "action": "move_line_up",
+      "when": "normal"
+    },
+    {
+      "key": "PageDown",
+      "modifiers": ["ctrl", "alt"],
+      "action": "next_buffer",
+      "when": "normal"
+    },
+    {
+      "key": "PageUp",
+      "modifiers": ["ctrl", "alt"],
+      "action": "prev_buffer",
+      "when": "normal"
+    },
+    {
+      "key": "End",
+      "modifiers": ["alt"],
+      "action": "next_buffer",
+      "when": "normal"
+    },
+    {
+      "key": "Home",
+      "modifiers": ["alt"],
+      "action": "prev_buffer",
+      "when": "normal"
+    }
+  ]
+}

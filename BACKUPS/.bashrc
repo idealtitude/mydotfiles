@@ -32,7 +32,6 @@ shopt -s histappend
 
 # Uncomment the following line if you don't like systemctl's auto-paging feature:
 # export SYSTEMD_PAGER=
-export MANPAGER="bat -plman"
 
 # User specific aliases and functions
 if [ -d ~/.bashrc.d ]; then
@@ -43,18 +42,6 @@ if [ -d ~/.bashrc.d ]; then
     done
 fi
 unset rc
-
-# ranger images in wezterm
-rimg() {
-    local target_dir="${1:-$(pwd)}"
-    if [ -n "$WEZTERM_PANE" ]; then
-        # Si on est déjà dans WezTerm, on lance ranger directement ici
-        ranger "$target_dir"
-    else
-        # Sinon (depuis Guake/Blackbox), on ouvre WezTerm en masquant tous les messages
-        nohup wezterm start --cwd "$target_dir" -- ranger >/dev/null 2>&1 &
-    fi
-}
 
 ### zoxide + eza + fzf config
 # eval "$(zoxide init bash)"
@@ -146,20 +133,26 @@ cdoc() {
     # 1. Chemin système POSIX pur (SANS 'file://')
     local doc_dir="/home/stephane/Dev/RES/DOCUMENTATIONS/CPP/cppreference/reference/en/c"
 
+    # Vérification que le dossier existe bien
     if [ ! -d "$doc_dir" ]; then
         echo "Erreur : Le dossier $doc_dir n'existe pas."
         return 1
     fi
 
+    # 2. Recherche du fichier HTML correspondant
     local file
     file=$(find "$doc_dir" -type f -name "*$1*.html" | head -n 1)
 
+    # 3. Ouverture avec Lynx
     if [ -n "$file" ]; then
         lynx "$file"
     else
         echo "cppdoc : Aucune page trouvée pour $1"
     fi
 }
+
+
+# source /home/stephane/.config/broot/launcher/bash/br
 
 # Init ssh agent
 init_ssh_agent() {
@@ -183,6 +176,7 @@ initialize_conda() {
     unset __conda_setup
     # <<< conda initialize <<<
 
+
     # >>> mamba initialize >>>
     # !! Contents within this block are managed by 'mamba shell init' !!
     export MAMBA_EXE='/home/stephane/miniforge3/bin/mamba';
@@ -196,14 +190,3 @@ initialize_conda() {
     unset __mamba_setup
 }
 # <<< mamba initialize <<<
-
-# PtPython et IPython
-ptpy() {
-    if [ -n "$VIRTUAL_ENV" ]; then
-        # Détecte le dossier site-packages du venv actif et le passe à ptpython
-        SITE_PACKAGES=$(python -c "import site; print(site.getsitepackages()[0])")
-        PYTHONPATH="$SITE_PACKAGES:$PYTHONPATH" ptpython "$@"
-    else
-        ptpython "$@"
-    fi
-}
