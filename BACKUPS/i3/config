@@ -65,6 +65,9 @@ bindsym $mod+Shift+t exec xfce4-terminal
 # bindsym $mod+Return exec "blackbox-terminal"
 # bindsym $mod+Shift+t exec i3-sensible-terminal
 
+# open ranger in wezterm
+bindsym $mod+Shift+i exec --no-startup-id wezterm start --cwd ~ -- ranger
+
 # Start apps
 exec --no-startup-id "picom --backend glx &"
 exec --no-startup-id xfce4-clipman
@@ -76,7 +79,11 @@ exec --no-startup-id xfce4-clipman
 # exec --no-startup-id gxkb
 
 # clipman popup
-bindsym Mod4+x exec "xfce4-popup-clipman"
+# bindsym Mod4+x exec "xfce4-popup-clipman"
+bindsym Mod4+x exec --no-startup-id xfce4-popup-clipman
+for_window [class="(?i)xfce4-clipman-history"] floating enable
+for_window [title="Historique de Clipman"] floating enable
+# for_window [class="xfce4-clipman-history"] floating enable, move position center
 
 # nemo
 bindsym $mod+Shift+f exec "Thunar"

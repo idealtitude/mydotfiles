@@ -3,18 +3,10 @@ alias plocup='updatedb -l 0 -o /home/stephane/.hlocate/hlocate.db -U /home/steph
 # Personnel Locate
 alias ploc='locate -d /home/stephane/.hlocate/hlocate.db'
 
-alias sul='su -l'
-
-# Gemini chat
-alias gchat="cd ~/GeminiChat && gemini"
-
 # Clear screen (short version)
 alias c='clear'
 # Reset screen
 alias r='reset'
-
-# Calendar, first day of the week is sunday
-alias cal='cal -s'
 
 # exa commande
 alias l="eza -g --group-directories-first"
@@ -49,7 +41,7 @@ alias gitl='git log --oneline'
 alias gitcache="git config --global credential.helper 'cache --timeout=3600'"
 
 # Random wallpapers
-# alias chwp='feh --recursive --bg-max --randomize ~/Images/WALLPAPERS_00/'
+alias cw2='feh --no-fehbg --recursive --bg-max --randomize ~/Images/WALLPAPERS/'
 
 # Make a screenshot
 alias screenshot='maim --select -s'
@@ -63,6 +55,8 @@ alias gcwd='printf "%s" "$(pwd)" | xsel -b -i'
 # Ranger, cd on exit (requires file “~/.rangerdir”)
 alias rr='ranger'
 alias rrr='ranger --choosedir=$HOME/.rangerdir; LASTDIR=`cat $HOME/.rangerdir`; cd "$LASTDIR"'
+
+# alias qve='source /home/stephane/Apps/QuickVirtualEnv/qve.sh'
 
 # Play medias
 alias play="ffplay -nodisp -autoexit"

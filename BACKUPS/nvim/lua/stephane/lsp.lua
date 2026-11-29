@@ -1,25 +1,34 @@
--- ~/.config/nvim/lua/stephane/lsp.lua
+local cmp = require("cmp")
 
-local lspconfig = require("lspconfig")
+-- 1. Récupérer les capacités améliorées de nvim-cmp
+local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
--- Langages que tu utilises souvent
---lspconfig.pyright.setup{}
-lspconfig.pylsp.setup{}
-lspconfig.clangd.setup{}       -- C / C++
---lspconfig.rust_analyzer.setup{} -- Rust
-lspconfig.bashls.setup{}       -- Bash
---lspconfig.html.setup{}
---lspconfig.cssls.setup{}
---lspconfig.tsserver.setup{}     -- JS/TS
---lspconfig.jsonls.setup{}
---lspconfig.lua_ls.setup{}       -- Lua
+-- 2. Configurer les capacités par défaut pour tous les serveurs LSP
+vim.lsp.config("*", {
+  capabilities = capabilities,
+  init_options = {
+     fallbackFlags = { '--std=c++23' }
+  },
+})
 
--- Pour PHP, il y a : `intelephense` (installable via npm)
--- Pour SQL, il y a `sqlls`, mais pas toujours utile.
--- Pour Makefile et CMake, les LSP sont très limités.
+-- Empêcher clangd d'insérer les noms des paramètres dans les parenthèses
+vim.lsp.config("clangd", {
+  cmd = { "clangd", "--function-arg-placeholders=0", "--fallback-style=llvm" },
+})
 
--- Configuration de la complétion
-local cmp = require'cmp'
+-- 3. Activer les serveurs souhaités
+vim.lsp.enable({
+  "pylsp",
+  "clangd",
+  "bashls",
+  -- Exemples pour plus tard (décommenter au besoin) :
+  -- "pyright",
+  -- "rust_analyzer",
+  -- "ts_ls",
+  -- "lua_ls",
+})
+
+-- 4. Configuration de la complétion
 cmp.setup({
   mapping = cmp.mapping.preset.insert({
     ['<Tab>'] = cmp.mapping.select_next_item(),

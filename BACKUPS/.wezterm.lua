@@ -5,8 +5,8 @@ local wezterm = require 'wezterm'
 local config = wezterm.config_builder()
 
 -- This is where you actually apply your config choices.
-config.color_scheme = 'Catppuccin Mocha'
-config.font_size = 10
+config.color_scheme = 'Argonaut (Gogh)'
+config.font_size = 9.5
 
 -- Curseur en barre vertical (SteadyBar = fixe, BlinkingBar = clignotant)
 config.default_cursor_style = 'SteadyBar'
@@ -15,6 +15,7 @@ config.default_cursor_style = 'SteadyBar'
 config.font = wezterm.font_with_fallback({
   'JetBrains Mono',
   'DejaVu Sans Mono',
+  'Liberation Mono',
 })
 
 -- Disable ligatures

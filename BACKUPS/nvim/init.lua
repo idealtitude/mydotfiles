@@ -12,21 +12,22 @@ if not vim.loop.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
-vim.notify = function(msg, ...)
-  if msg:match("tsserver is deprecated") then
-    return
-  end
-  return vim.notify_orig(msg, ...)
-end
-
-vim.notify_orig = vim.notify
+-- Sauvegarder l'originale AVANT de la remplacer
+-- vim.notify_orig = vim.notify
+--
+-- vim.notify = function(msg, ...)
+  -- if msg:match("tsserver is deprecated") then
+    -- return
+  -- end
+  -- return vim.notify_orig(msg, ...)
+-- end
 
 -- Chargement des modules persos
 require("stephane.options")
 require("stephane.plugins")
 require("stephane.lsp")
 require("stephane.keymaps")
-require("stephane.nvimtree")
+-- require("stephane.nvimtree")
 
 -- Cycle through text
 -- vim.opt.whichwrap:append("h,l,<,>,b,s")

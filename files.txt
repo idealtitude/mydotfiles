@@ -10,8 +10,6 @@
 /home/stephane/.vimrc
 /home/stephane/.Xresources
 /home/stephane/.wezterm.lua
-/home/stephane/.config/blender/3.3/config/startup.blend blender/3.3/config/startup.blend
-/home/stephane/.config/blender/3.3/config/userpref.blend blender/3.3/config/userpref.blend
 /home/stephane/.config/helix/themes/stef_theme.toml helix/themes/stef_theme.toml
 /home/stephane/.config/helix/config.toml helix/config.toml
 /home/stephane/.config/i3/config i3/config
@@ -23,11 +21,10 @@
 /home/stephane/.config/nvim/lazy-lock.json nvim/lazy-lock.json
 /home/stephane/.config/nvim/lua/stephane/keymaps.lua nvim/lua/stephane/keymaps.lua
 /home/stephane/.config/nvim/lua/stephane/lsp.lua nvim/lua/stephane/lsp.lua
-/home/stephane/.config/nvim/lua/stephane/nvimtree.lua nvim/lua/stephane/nvimtree.lua
 /home/stephane/.config/nvim/lua/stephane/options.lua nvim/lua/stephane/options.lua
 /home/stephane/.config/nvim/lua/stephane/plugins.lua nvim/lua/stephane/plugins.lua
 /home/stephane/.config/zellij/config.kdl zellij/config.kdl
 /home/stephane/.config/zellij/layouts/dev.kdl zellij/layouts/dev.kdl
 /home/stephane/.config/zellij/layouts/minimal.kdl zellij/layouts/minimal.kdl
 /home/stephane/.config/zed/settings.json zed/settings.json
-/home/stephane/.config/fresh/consig.json fresh/config.json
+/home/stephane/.config/fresh/config.json fresh/config.json
