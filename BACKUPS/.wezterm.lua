@@ -13,9 +13,9 @@ config.default_cursor_style = 'SteadyBar'
 
 -- Police de caractères (ex: JetBrains Mono si disponible, fallback automatique)
 config.font = wezterm.font_with_fallback({
-  'JetBrains Mono',
-  'DejaVu Sans Mono',
-  'Liberation Mono',
+  { family = 'JetBrains Mono', weight = 'Thin'},
+  { family = 'DejaVu Sans Mono', weight = 'Thin'},
+  { family = 'Liberation Mono', weight = 'Thin'},
 })
 
 -- Disable ligatures

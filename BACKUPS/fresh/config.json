@@ -12,7 +12,9 @@
     "whitespace_tabs_leading": false,
     "whitespace_show": false,
     "whitespace_in_selection": false,
-    "whitespace_tabs_inner": false
+    "whitespace_tabs_inner": false,
+    "enable_inlay_hints": false,
+    "completion_popup_auto_show": true
   },
   "lsp": {
     "cpp": {

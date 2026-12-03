@@ -7,8 +7,19 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "buffer_line_height": {
+    "custom": 1.5
+  },
+  "buffer_font_weight": 350.0,
+  "buffer_font_family": "AdwaitaMono Nerd Font Mono",
+  "git": {
+    "inline_blame": {
+      "enabled": false
+    }
+  },
   "ui_font_weight": 350.0,
   "terminal": {
+    "font_family": "Fira Code",
     "font_size": 13.0
   },
   "project_panel": {
@@ -49,5 +60,10 @@
   "scroll_beyond_last_line": "one_page",
   "buffer_font_features": {
     "calt": false
+  },
+  "languages": {
+    "Plain Text": {
+      "language_servers": ["bookmark-language-server"]
+    }
   }
 }
