@@ -60,9 +60,8 @@ floating_modifier $mod
 
 # start a terminal
 bindsym $mod+Return exec "wezterm"
-bindsym $mod+t exec "blackbox-terminal"
+bindsym $mod+t exec "uxterm"
 bindsym $mod+Shift+t exec xfce4-terminal
-# bindsym $mod+Return exec "blackbox-terminal"
 # bindsym $mod+Shift+t exec i3-sensible-terminal
 
 # open ranger in wezterm

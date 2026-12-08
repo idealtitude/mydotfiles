@@ -35,8 +35,12 @@ alias init-emsdk="source /home/stephane/Dev/emsdk/emsdk_env.sh"
 alias gits='git status'
 alias gita='git add .'
 alias gitco='git commit -m'
+alias gitaco='git commit -a -m'
 alias gitt='git tag'
 alias gitl='git log --oneline'
+alias gitp='git push'
+# Push tags
+alias gito='git push origin'
 # Git session cache
 alias gitcache="git config --global credential.helper 'cache --timeout=3600'"
 
@@ -57,6 +61,10 @@ alias rr='ranger'
 alias rrr='ranger --choosedir=$HOME/.rangerdir; LASTDIR=`cat $HOME/.rangerdir`; cd "$LASTDIR"'
 
 # alias qve='source /home/stephane/Apps/QuickVirtualEnv/qve.sh'
+
+# Frogmouth, and glow
+alias frg='frogmouth'
+alias gl='glow'
 
 # Play medias
 alias play="ffplay -nodisp -autoexit"

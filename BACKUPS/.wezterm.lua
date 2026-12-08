@@ -11,6 +11,12 @@ config.font_size = 9.5
 -- Curseur en barre vertical (SteadyBar = fixe, BlinkingBar = clignotant)
 config.default_cursor_style = 'SteadyBar'
 
+config.force_reverse_video_cursor = false
+config.colors = {
+  cursor_bg = '#ffffff', -- Couleur du curseur (blanc)
+  cursor_fg = '#000000', -- Couleur du texte sous le curseur
+}
+
 -- Police de caractères (ex: JetBrains Mono si disponible, fallback automatique)
 config.font = wezterm.font_with_fallback({
   { family = 'JetBrains Mono', weight = 'Thin'},
@@ -51,12 +57,13 @@ config.scrollback_lines = 10000                 -- Augmente le tampon d'historiq
 config.check_for_updates = false              -- Évite les pings de mise à jour inutiles au démarrage
 
 -- Performance et rendu
-config.front_end = "WebGpu"                    -- Rendu GPU fluide (bascule automatique sur OpenGL si indisponible)
+config.front_end = "OpenGL"                    -- Rendu GPU fluide (bascule automatique sur OpenGL si indisponible)
+-- config.front_end = "WebGpu"
 config.max_fps = 30                          -- Fréquence d'affichage pour une fluidité optimale
 
 -- Gestion de la barre d'onglets
-config.hide_tab_bar_if_only_one_tab = false     -- Affiche toujours la barre d'onglets
-config.use_fancy_tab_bar = true                 -- Onglets arrondis modernes
+config.hide_tab_bar_if_only_one_tab = true     -- Affiche toujours la barre d'onglets
+config.use_fancy_tab_bar = false               -- Onglets arrondis modernes
 
 -- CORRECTION 1 : Ajuster la taille de la police pour la barre d'onglets (Fancy)
 config.window_frame = {

@@ -68,6 +68,8 @@ clipman
 cmake
 cmake-doc
 cmake-gui
+cockpit
+cockpit-podman
 codium
 colord
 compiler-rt
@@ -166,6 +168,7 @@ glfw-devel
 glibc
 glibc-all-langpacks
 glm-devel
+glow
 glx-utils
 gnome-disk-utility
 gnome-font-viewer
@@ -395,6 +398,7 @@ python-wxpython4-doc
 python3-bpython
 python3-docs
 python3-idle
+python3-lsp-server
 python3-nltk
 python3-notebook
 python3-pip

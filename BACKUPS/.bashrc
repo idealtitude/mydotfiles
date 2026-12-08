@@ -32,7 +32,13 @@ shopt -s histappend
 
 # Uncomment the following line if you don't like systemctl's auto-paging feature:
 # export SYSTEMD_PAGER=
-export MANPAGER="bat -plman"
+# export MANPAGER="bat -plman"
+export MANPAGER="less -R"
+export MANROFFOPT="-c"
+export LESS_TERMCAP_md=$'\e[1;36m'     # Gras en cyan
+export LESS_TERMCAP_us=$'\e[1;32m'     # Souligné en vert
+export LESS_TERMCAP_me=$'\e[0m'
+export LESS_TERMCAP_ue=$'\e[0m'
 
 # User specific aliases and functions
 if [ -d ~/.bashrc.d ]; then
@@ -81,11 +87,15 @@ bind '"\ez":"zoxide_fzf\n"'
 export LANGUAGE=en_US.UTF-8:fr_FR.UTF-8
 
 # Set path for node and npm
-export PATH="$HOME/.npm-packages/bin:$PATH"
+#export PATH="$HOME/.npm-packages/bin:$PATH"
+# exported in ~/.npmrc, if not: doublon in $PATH
+# check with: tr ':' '\n' <<< "$PATH"
 
 # Python uv autocompletion
 eval "$(uv generate-shell-completion bash)"
 
+# EDITOR
+export EDITOR=micro
 # Micro themes
 export "MICRO_TRUECOLOR=1"
 

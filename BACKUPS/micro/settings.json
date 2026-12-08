@@ -1,20 +1,17 @@
 {
-    "ft:c++": {
-        "linter": false
-    },
-    "ft:c": {
-        "linter": false
-    },
     "autofmt.for-python": "ruff+check",
     "autofmt.onsave": false,
-    "automfmt.onsave": false,
-    "colorscheme": "dracula-tc",
+    "colorscheme": "catppuccin-mocha",
+    "ft:c": {
+        "linter": false,
+        "tabsize": 4
+    },
+    "ft:c++": {
+        "linter": false,
+        "tabsize": 4
+    },
     "hlsearch": true,
     "ignorecase": false,
-    "lsp.clangd.args": [
-        "-std=c++23",
-        "--log=verbose"
-    ],
     "lsp.formatOnSave": false,
     "lsp.ignoreTriggerCharacters": "completion,signature",
     "lsp.server": "python=pyls,c=clangd,c++=clangd",
