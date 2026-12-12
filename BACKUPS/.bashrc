@@ -44,7 +44,7 @@ export LESS_TERMCAP_ue=$'\e[0m'
 if [ -d ~/.bashrc.d ]; then
     for rc in ~/.bashrc.d/*; do
         if [ -f "$rc" ]; then
- ²           . "$rc"
+            . "$rc"
         fi
     done
 fi
@@ -85,11 +85,6 @@ bind '"\ez":"zoxide_fzf\n"'
 
 # Set English as preferred language in the terminal, then French
 export LANGUAGE=en_US.UTF-8:fr_FR.UTF-8
-
-# Set path for node and npm
-#export PATH="$HOME/.npm-packages/bin:$PATH"
-# exported in ~/.npmrc, if not: doublon in $PATH
-# check with: tr ':' '\n' <<< "$PATH"
 
 # Python uv autocompletion
 eval "$(uv generate-shell-completion bash)"

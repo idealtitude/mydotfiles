@@ -28,3 +28,4 @@
 /home/stephane/.config/zellij/layouts/minimal.kdl zellij/layouts/minimal.kdl
 /home/stephane/.config/zed/settings.json zed/settings.json
 /home/stephane/.config/fresh/config.json fresh/config.json
+/home/stephane/.config/clin/config.toml clin/config.toml

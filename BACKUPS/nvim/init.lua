@@ -1,5 +1,7 @@
 -- ~/.config/nvim/init.lua
 vim.g.mapleader = " "
+vim.opt.wrap = true
+vim.opt.linebreak = true
 
 -- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"

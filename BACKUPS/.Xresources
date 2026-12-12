@@ -6,8 +6,12 @@ xterm*loginshell : true
 xterm*foreground: rgb:ee/ee/ee
 xterm*background: rgb:11/11/11
 
-xterm*rightScrollBar: true
-xterm*ScrollBar: true
+XTerm.VT100.cursorColor: #ffffff
+XTerm.VT100.cursorBlink: never
+XTerm.VT100.selectToClipboard: true
+
+!xterm*rightScrollBar: false
+xterm*ScrollBar: false
 !xterm*scrollTtyOuput: false
 
 xterm*bellIsUrgent: false

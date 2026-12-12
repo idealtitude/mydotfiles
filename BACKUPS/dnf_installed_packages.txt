@@ -126,6 +126,7 @@ editorconfig
 efibootmgr
 emacs
 emacs-pgtk
+entr
 ethtool
 exfatprogs
 expect
@@ -358,6 +359,7 @@ openssh-clients
 openssh-server
 pandoc-cli
 paps
+parallel
 parted
 passwdqc
 pasystray
