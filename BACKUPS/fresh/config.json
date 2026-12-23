@@ -14,7 +14,12 @@
     "whitespace_in_selection": false,
     "whitespace_tabs_inner": false,
     "enable_inlay_hints": false,
-    "completion_popup_auto_show": true
+    "completion_popup_auto_show": true,
+    "trim_trailing_whitespace_on_save": true,
+    "virtual_space": "on",
+    "ensure_final_newline_on_save": true,
+    "show_tilde": false,
+    "show_prompt_line": true
   },
   "lsp": {
     "cpp": {
@@ -97,12 +102,17 @@
       "when": "normal"
     }
   ],
-  "version": 3,
+  "version": 4,
   "plugins": {
     "workboard": {
       "enabled": true,
       "settings": {
-        "statusBarBeacon": true
+        "status_bar_beacon": true
+      }
+    },
+    "orchestrator": {
+      "settings": {
+        "auto_open_dock": "never"
       }
     }
   },
@@ -110,5 +120,8 @@
     "show_gitignored": true,
     "show_hidden": true,
     "width": "15%"
+  },
+  "file_browser": {
+    "show_hidden": true
   }
 }

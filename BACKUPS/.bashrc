@@ -17,8 +17,9 @@ fi
 export PATH
 
 #PS1='\w \$: '
-#PS1='\[\e[38;5;227m\]\w\[\e[0m\] \[\e[38;5;158m\]\$\[\e[0m\]: '
-PS1='\[\e[38;5;227m\]\w\[\e[0m\] \[\e[38;5;122m\]\$\[\e[0m\]: '
+#PS1='\[\e[38;5;220m\]\w\[\e[0m\] \[\e[38;5;51m\]\$\[\e[0m\]: '
+PS1='\[\e[38;5;220m\]\w\[\e[0m\] \[\e[38;5;39m\]\$\[\e[0m\] '$'\uf061'' '
+#PS1='\[\e[38;5;220m\]\w\[\e[0m\] \[\e[38;5;51m\]\$\[\e[0m\]\[\e[1;38;5;224m\]'$'\uf054''\[\e[0m\] '
 
 # My personnal logs path
 export MYLOGS='/home/stephane/Utils/logs'
@@ -50,20 +51,7 @@ if [ -d ~/.bashrc.d ]; then
 fi
 unset rc
 
-# ranger images in wezterm
-rimg() {
-    local target_dir="${1:-$(pwd)}"
-    if [ -n "$WEZTERM_PANE" ]; then
-        # Si on est déjà dans WezTerm, on lance ranger directement ici
-        ranger "$target_dir"
-    else
-        # Sinon (depuis Guake/Blackbox), on ouvre WezTerm en masquant tous les messages
-        nohup wezterm start --cwd "$target_dir" -- ranger >/dev/null 2>&1 &
-    fi
-}
-
 ### zoxide + eza + fzf config
-# eval "$(zoxide init bash)"
 eval "$(zoxide init bash --cmd z)"
 
 # export FZF_DEFAULT_OPTS="

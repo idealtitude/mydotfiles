@@ -246,6 +246,7 @@ iwlegacy-firmware
 iwlwifi-dvm-firmware
 iwlwifi-mvm-firmware
 julietaula-montserrat-fonts
+just
 kbd
 kbd-legacy
 kdump-anaconda-addon
@@ -428,6 +429,7 @@ rpmfusion-free-release
 rsync
 rsyslog
 samba-client
+scrcpy
 scrot
 sdl2-compat-devel
 selinux-policy-targeted

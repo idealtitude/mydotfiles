@@ -11,7 +11,11 @@ updated_at = "unix"
 original_ext = true
 
 [core]
-vaults = []
+vaults = [
+    "/home/stephane/Knowkedge/Development",
+    "/home/stephane/Documents/ClinVault",
+    "/home/stephane/Dev/PY/PROJECTS/TERMINAL_BIBLE_READER/Design",
+]
 mouse_enabled = true
 confirm_on_delete = true
 confirm_on_quit = false
@@ -25,7 +29,7 @@ code_line_numbers = true
 auto_refresh = true
 preview_wrap_indicator = false
 link_url_max_length = 80
-storage_path = "/home/stephane/Documents/ClinVault"
+storage_path = "/home/stephane/Dev/PY/PROJECTS/TERMINAL_BIBLE_READER/Design"
 
 [core.vault_names]
 
@@ -67,7 +71,7 @@ sections = [
 [editor]
 frontmatter_mode = "properties"
 external_enabled = false
-preview_enabled = true
+preview_enabled = false
 show_line_numbers = true
 zen_hide_line_numbers = true
 zen_hide_scrollbar = true

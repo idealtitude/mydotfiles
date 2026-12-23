@@ -5,7 +5,9 @@ local wezterm = require 'wezterm'
 local config = wezterm.config_builder()
 
 -- This is where you actually apply your config choices.
-config.color_scheme = 'Argonaut (Gogh)'
+--config.color_scheme = 'Hybrid'
+config.color_scheme = 'Chalk (dark) (terminal.sexy)'
+-- config.color_scheme = 'UltraDark'
 config.font_size = 9.5
 
 -- Curseur en barre vertical (SteadyBar = fixe, BlinkingBar = clignotant)
@@ -17,9 +19,27 @@ config.colors = {
   cursor_fg = '#000000', -- Couleur du texte sous le curseur
 }
 
+config.foreground_text_hsb = {
+  hue = 1.0,
+  saturation = 1.0,
+  brightness = 1.0, -- assombrit (< 1.0) ou éclaircit (> 1.0)
+}
+
+config.inactive_pane_hsb = {
+  hue = 1.0,
+  saturation = 1.0,
+  brightness = 0.6,
+}
+
+config.bold_brightens_ansi_colors = true
+
+-- config.freetype_load_target = "Light"
+-- config.freetype_render_target = "HorizontalLcd"
+-- config.freetype_load_flags = "NO_HINTING"
+
 -- Police de caractères (ex: JetBrains Mono si disponible, fallback automatique)
 config.font = wezterm.font_with_fallback({
-  { family = 'JetBrains Mono', weight = 'Thin'},
+  { family = 'JetBrains Mono', weight = 'Light'},
   { family = 'DejaVu Sans Mono', weight = 'Thin'},
   { family = 'Liberation Mono', weight = 'Thin'},
 })

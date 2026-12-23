@@ -1,4 +1,5 @@
-xterm*faceName: DejaVu Sans Mono
+!xterm*faceName: DejaVu Sans Mono
+xterm*faceName: Cousine Nerd Font Mono
 xterm*faceSize: 9
 
 xterm*loginshell : true
@@ -16,4 +17,3 @@ xterm*ScrollBar: false
 
 xterm*bellIsUrgent: false
 xterm*audibleBell: false
-
