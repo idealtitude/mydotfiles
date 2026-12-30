@@ -16,10 +16,11 @@
     "enable_inlay_hints": false,
     "completion_popup_auto_show": true,
     "trim_trailing_whitespace_on_save": true,
-    "virtual_space": "on",
+    "virtual_space": "off",
     "ensure_final_newline_on_save": true,
     "show_tilde": false,
-    "show_prompt_line": true
+    "show_prompt_line": true,
+    "show_menu_bar": false
   },
   "lsp": {
     "cpp": {
@@ -32,6 +33,15 @@
       }
     },
     "c": {
+      "enabled": true,
+      "auto_start": true,
+      "process_limits": {
+        "max_memory_percent": 50,
+        "max_cpu_percent": 90,
+        "enabled": true
+      }
+    },
+    "python": {
       "enabled": true,
       "auto_start": true,
       "process_limits": {
@@ -112,14 +122,197 @@
     },
     "orchestrator": {
       "settings": {
-        "auto_open_dock": "never"
+        "auto_open_dock": "never",
+        "default_view": "compact",
+        "show_all_worktrees": false,
+        "worktree_refresh_seconds": 30,
+        "show_empty_workspaces": true,
+        "notifications": "all",
+        "notify_sound": false,
+        "detection_rules_url": ""
+      },
+      "enabled": true
+    },
+    "welcome_screen": {
+      "enabled": true,
+      "settings": {
+        "show_on_startup": true
+      }
+    },
+    "image_viewer": {
+      "enabled": true,
+      "settings": {
+        "built_in": true,
+        "command": "kitten",
+        "args": ["icat", "--place", "{width}x{height}@0x0", "--align", "left", "--transfer-mode=stream", "--stdin=no", "{file}"],
+        "extensions": ["png", "jpg", "jpeg", "gif", "webp", "bmp", "tif", "tiff"]
+      }
+    },
+    "markdown_toc": {
+      "enabled": true,
+      "settings": {
+        "follow": "cursor",
+        "fold_buffer": false,
+        "auto_open": true,
+        "rows": 10
+      }
+    },
+    "flash": {
+      "enabled": true,
+      "settings": {
+        "label_pool": "asdfghjklqwertyuiopzxcvbnm",
+        "skip_rule": true
+      }
+    },
+    "vi_mode": {
+      "enabled": true,
+      "settings": {
+        "auto_start": false,
+        "arrow_keys": true,
+        "search_word_under_cursor": true
+      }
+    },
+    "dashboard": {
+      "enabled": true,
+      "settings": {
+        "weather_location": "",
+        "weather_units": "Metric",
+        "auto_open": false
+      }
+    },
+    "markdown_compose": {
+      "enabled": true,
+      "settings": {
+        "pictures": "always",
+        "renderer_tools": {
+          "termaid": {
+            "command": "termaid",
+            "args": ["{file}", "--width", "{width}"]
+          },
+          "utftex": {
+            "command": "utftex",
+            "args": ["--line-width", "{width}", "--", "{source}"]
+          },
+          "tex-math": {
+            "command": "pdflatex",
+            "args": ["-interaction=nonstopmode", "-halt-on-error", "-no-shell-escape", "-jobname={name}", "{file}"],
+            "then": ["pdftocairo", "-png", "-transp", "-singlefile", "-r", "270", "{name}.pdf", "{name}"],
+            "output": "png",
+            "requires": ["pixels"],
+            "template": ["\\documentclass[border=2pt]{standalone}", "\\usepackage{amsmath,amssymb,array,xcolor}", "\\definecolor{fg}{HTML}{{theme_fg}}", "\\definecolor{bg}{HTML}{{theme_bg}}", "\\begin{document}\\color{fg}", "$\\begin{array}{@{}>{\\displaystyle}l@{}}", "{source}", "\\end{array}$", "\\end{document}"]
+          },
+          "tex-tikz": {
+            "command": "pdflatex",
+            "args": ["-interaction=nonstopmode", "-halt-on-error", "-no-shell-escape", "-jobname={name}", "{file}"],
+            "then": ["pdftocairo", "-png", "-transp", "-singlefile", "-r", "270", "{name}.pdf", "{name}"],
+            "output": "png",
+            "template": ["\\documentclass[border=2pt]{standalone}", "\\usepackage{tikz}", "\\usepackage{amsmath,amssymb,array,xcolor}", "\\definecolor{fg}{HTML}{{theme_fg}}", "\\definecolor{bg}{HTML}{{theme_bg}}", "\\begin{document}\\color{fg}", "{source}", "\\end{document}"]
+          },
+          "typst": {
+            "command": "typst",
+            "args": ["compile", "--format", "png", "--ppi", "250", "{file}", "{out}"],
+            "output": "png",
+            "template": ["{prelude}", "#set page(width: auto, height: auto, margin: 3pt, fill: none)", "#let fg = rgb(\"#{theme_fg}\")", "#let bg = rgb(\"#{theme_bg}\")", "#set text(fill: fg)", "#set line(stroke: fg)", "#set curve(stroke: fg)", "#set rect(stroke: fg)", "#set circle(stroke: fg)", "#set ellipse(stroke: fg)", "#set polygon(stroke: fg)", "#set table(stroke: fg)", "{source}"]
+          },
+          "lean": {
+            "command": "lean",
+            "args": ["--server"],
+            "output": "check",
+            "server": "lean"
+          },
+          "lilypond": {
+            "command": "lilypond",
+            "args": ["--png", "-dcrop", "-dno-print-pages", "-dpixmap-format=pngalpha", "-dresolution=230", "scheme-sandbox"],
+            "output": "png",
+            "server": "lilypond",
+            "template": ["\\version \"2.24.0\"", "#(define (fresh-color hex)", "  (map (lambda (i) (/ (string->number (substring hex i (+ i 2)) 16) 255)) '(0 2 4)))", "#(define fresh-ink (fresh-color \"{theme_fg}\"))", "#(define fresh-mark-ink (fresh-color \"{theme_mark}\"))", "#(define fresh-marks '({selection}))", "#(define (fresh-event x)", "  (cond ((ly:stream-event? x) x) ((ly:grob? x) (fresh-event (ly:grob-property x 'cause))) (else #f)))", "#(define (fresh-marked? line char)", "  (let loop ((m fresh-marks))", "    (and (pair? m)", "         (or (and (or (> line (car m)) (and (= line (car m)) (>= char (cadr m))))", "                  (or (< line (caddr m)) (and (= line (caddr m)) (< char (cadddr m)))))", "             (loop (cddddr m))))))", "#(define (fresh-ink-engraver context)", "  (make-engraver", "    (acknowledgers", "      ((grob-interface engraver grob source)", "        (let* ((event (fresh-event (ly:grob-property grob 'cause)))", "               (origin (and event (ly:event-property event 'origin #f)))", "               (at (and (ly:input-location? origin) (ly:input-file-line-char-column origin))))", "          (ly:grob-set-property! grob 'color", "            (if (and at (fresh-marked? (cadr at) (caddr at))) fresh-mark-ink fresh-ink)))))))", "\\paper { indent = 0 ragged-right = ##t tagline = ##f }", "\\layout { \\context { \\Score \\consists #fresh-ink-engraver } }", "{source}"]
+          },
+          "abc": {
+            "command": "lilypond",
+            "args": ["--png", "-dcrop", "-dno-print-pages", "-dpixmap-format=pngalpha", "-dresolution=230", "scheme-sandbox"],
+            "output": "png",
+            "server": "lilypond",
+            "translate": "abc",
+            "template": ["\\version \"2.24.0\"", "#(define (fresh-color hex)", "  (map (lambda (i) (/ (string->number (substring hex i (+ i 2)) 16) 255)) '(0 2 4)))", "#(define fresh-ink (fresh-color \"{theme_fg}\"))", "#(define fresh-mark-ink (fresh-color \"{theme_mark}\"))", "#(define fresh-marks '({selection}))", "#(define (fresh-event x)", "  (cond ((ly:stream-event? x) x) ((ly:grob? x) (fresh-event (ly:grob-property x 'cause))) (else #f)))", "#(define (fresh-marked? line char)", "  (let loop ((m fresh-marks))", "    (and (pair? m)", "         (or (and (or (> line (car m)) (and (= line (car m)) (>= char (cadr m))))", "                  (or (< line (caddr m)) (and (= line (caddr m)) (< char (cadddr m)))))", "             (loop (cddddr m))))))", "#(define (fresh-ink-engraver context)", "  (make-engraver", "    (acknowledgers", "      ((grob-interface engraver grob source)", "        (let* ((event (fresh-event (ly:grob-property grob 'cause)))", "               (origin (and event (ly:event-property event 'origin #f)))", "               (at (and (ly:input-location? origin) (ly:input-file-line-char-column origin))))", "          (ly:grob-set-property! grob 'color", "            (if (and at (fresh-marked? (cadr at) (caddr at))) fresh-mark-ink fresh-ink)))))))", "\\paper { indent = 0 ragged-right = ##t tagline = ##f }", "\\layout { \\context { \\Score \\consists #fresh-ink-engraver } }", "{source}"]
+          },
+          "kitten-icat": {
+            "command": "kitten",
+            "args": ["icat", "--place", "{width}x{height}@0x0", "--align", "left", "--transfer-mode=stream", "--stdin=no", "{file}"],
+            "output": "kitty"
+          },
+          "typst-math": {
+            "command": "typst",
+            "args": ["compile", "--format", "png", "--ppi", "250", "{file}", "{out}"],
+            "output": "png",
+            "template": ["{prelude}", "#set page(width: auto, height: auto, margin: 3pt, fill: none)", "#let fg = rgb(\"#{theme_fg}\")", "#let bg = rgb(\"#{theme_bg}\")", "#set text(fill: fg)", "#set line(stroke: fg)", "#set curve(stroke: fg)", "#set rect(stroke: fg)", "#set circle(stroke: fg)", "#set ellipse(stroke: fg)", "#set polygon(stroke: fg)", "#set table(stroke: fg)", "{source}"],
+            "requires": ["pixels"]
+          }
+        },
+        "renderer_languages": {
+          "mermaid": {
+            "tools": ["termaid"]
+          },
+          "math": {
+            "tools": ["utftex"]
+          },
+          "latex": {
+            "tools": ["tex-math", "utftex"]
+          },
+          "katex": {
+            "tools": ["tex-math", "utftex"]
+          },
+          "tikz": {
+            "tools": ["tex-tikz"]
+          },
+          "typst": {
+            "tools": ["typst"]
+          },
+          "lean": {
+            "tools": ["lean"]
+          },
+          "typst-math": {
+            "tools": ["typst-math"]
+          },
+          "lilypond": {
+            "tools": ["lilypond"]
+          },
+          "abc": {
+            "tools": ["abc"]
+          },
+          "image": {
+            "tools": ["kitten-icat"]
+          }
+        },
+        "export_css": ""
+      }
+    },
+    "live_sessions": {
+      "enabled": true,
+      "settings": {
+        "enabled": true,
+        "claude_local": false,
+        "claude_cloud": false,
+        "codex_local": true,
+        "codex_cloud": true,
+        "claude_command": "claude",
+        "codex_command": "codex",
+        "cloud_max_age_days": 0,
+        "poll_seconds": 60
+      }
+    },
+    "git_explorer": {
+      "enabled": true,
+      "settings": {
+        "color_names": false
       }
     }
   },
   "file_explorer": {
     "show_gitignored": true,
     "show_hidden": true,
-    "width": "15%"
+    "width": "15%",
+    "auto_open_on_last_buffer_close": false,
+    "preview_tabs": false
   },
   "file_browser": {
     "show_hidden": true

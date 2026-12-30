@@ -17,9 +17,9 @@ fi
 export PATH
 
 #PS1='\w \$: '
-#PS1='\[\e[38;5;220m\]\w\[\e[0m\] \[\e[38;5;51m\]\$\[\e[0m\]: '
-PS1='\[\e[38;5;220m\]\w\[\e[0m\] \[\e[38;5;39m\]\$\[\e[0m\] '$'\uf061'' '
-#PS1='\[\e[38;5;220m\]\w\[\e[0m\] \[\e[38;5;51m\]\$\[\e[0m\]\[\e[1;38;5;224m\]'$'\uf054''\[\e[0m\] '
+#PS1='\[\e[38;5;140m\]\w\[\e[0m\] \[\e[38;5;208m\]\$\[\e[0m\] '
+PS1='\[\e[38;5;203m\]\w\[\e[0m\] \[\e[38;5;45m\]\$\[\e[0m\] '
+#PS1='\[\e[38;5;220m\]\w\[\e[0m\] \[\e[38;5;39m\]\$\[\e[0m\] '$'\uf061'' '
 
 # My personnal logs path
 export MYLOGS='/home/stephane/Utils/logs'
@@ -62,6 +62,14 @@ _ZO_FZF_OPTS=(
   --border
   --preview 'eza --tree --color=always --level=2 {} 2>/dev/null'
 )
+
+# Bash/Zsh: CTRL-Y to copy the command into clipboard using pbcopy
+# export FZF_CTRL_R_OPTS="
+#   --bind 'ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort'
+#   --color header:italic
+#   --header 'Press CTRL-Y to copy command into clipboard'"
+
+source /usr/share/fzf/shell/key-bindings.bash
 
 function zoxide_fzf() {
   local selected

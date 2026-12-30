@@ -412,6 +412,7 @@ python3-virtualenv
 python3-wxpython4
 python3-xlib
 qcom-wwan-firmware
+qemu-system-x86
 quadrapassel
 quota
 ranger

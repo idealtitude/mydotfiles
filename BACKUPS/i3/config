@@ -65,7 +65,7 @@ bindsym $mod+Shift+t exec --no-startup-id xfce4-terminal
 # bindsym $mod+Shift+t exec i3-sensible-terminal
 
 # open ranger in wezterm
-bindsym $mod+Shift+i exec --no-startup-id wezterm start --cwd ~ -- ranger
+# bindsym $mod+Shift+i exec --no-startup-id wezterm start --cwd ~ -- ranger
 
 # Start apps
 exec --no-startup-id "picom --backend glx &"

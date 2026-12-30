@@ -1,6 +1,7 @@
 /home/stephane/.bash_aliases
 /home/stephane/.bash_profile
 /home/stephane/.bashrc
+/home/stephane/.dhexrc
 /home/stephane/.gdbinit
 /home/stephane/.nanorc
 /home/stephane/.profile
